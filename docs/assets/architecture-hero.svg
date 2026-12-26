@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">Roamly — System Architecture</title>
+  <desc id="desc">Layered architecture diagram of Roamly showing Interface, Backend, AI and Logic, Data, and External Services layers with exact module names and request flows.</desc>
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9333EA"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Solid Light Background for GitHub Light & Dark Mode Readability -->
+  <rect x="0" y="0" width="1200" height="720" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Subtle Header Band -->
+  <rect x="1" y="1" width="1198" height="82" rx="15" fill="#F8FAFC"/>
+  <line x1="1" y1="83" x2="1199" y2="83" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Brand Icon (Compass) -->
+  <rect x="32" y="20" width="44" height="44" rx="12" fill="#EA580C"/>
+  <circle cx="54" cy="42" r="13" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <polygon points="54,32 58,42 54,52 50,42" fill="#FFFFFF"/>
+  <circle cx="54" cy="42" r="2.2" fill="#EA580C"/>
+
+  <!-- Title & Subtitle -->
+  <text x="90" y="40" class="font" font-size="24" font-weight="800" fill="#0F172A">Roamly — System Architecture</text>
+  <text x="90" y="61" class="font" font-size="13" font-weight="500" fill="#475569">Weather-aware AI travel itinerary planner  •  Next.js 16 (App Router)  •  Prisma + PostgreSQL  •  Groq / xAI</text>
+
+  <!-- Layer Badge Top Right -->
+  <rect x="1038" y="27" width="130" height="30" rx="15" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="1103" y="47" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#334155">v0.1.0  •  Full-Stack</text>
+
+  <!-- ================================================================= -->
+  <!-- LAYER 1: INTERFACE (Blue) -->
+  <!-- ================================================================= -->
+  <rect x="28" y="106" width="236" height="516" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="28" y="106" width="236" height="38" rx="12" fill="#2563EB"/>
+  <rect x="28" y="128" width="236" height="16" fill="#2563EB"/>
+  <text x="48" y="131" class="font" font-size="12.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">INTERFACE LAYER</text>
+
+  <!-- Node 1.1: Landing & Auth UI -->
+  <rect x="44" y="164" width="204" height="106" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <!-- User icon -->
+  <circle cx="64" cy="186" r="6" fill="none" stroke="#1E3A8A" stroke-width="1.8"/>
+  <path d="M55 201 c0 -5 18 -5 18 0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="80" y="191" class="font" font-size="13" font-weight="700" fill="#1E3A8A">Public &amp; Auth Pages</text>
+  <text x="58" y="216" class="mono" font-size="10.5" fill="#1E40AF">/  (Landing &amp; Showcase)</text>
+  <text x="58" y="234" class="mono" font-size="10.5" fill="#1E40AF">/auth/signin  /auth/signup</text>
+  <text x="58" y="252" class="font" font-size="10.5" fill="#1E3A8A">NavigationHeader  •  SessionProvider</text>
+
+  <!-- Node 1.2: Planning Form -->
+  <rect x="44" y="294" width="204" height="106" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <!-- Form icon -->
+  <rect x="56" y="310" width="16" height="18" rx="3" fill="none" stroke="#1E3A8A" stroke-width="1.8"/>
+  <line x1="60" y1="316" x2="68" y2="316" stroke="#1E3A8A" stroke-width="1.6"/>
+  <line x1="60" y1="321" x2="68" y2="321" stroke="#1E3A8A" stroke-width="1.6"/>
+  <text x="80" y="321" class="font" font-size="13" font-weight="700" fill="#1E3A8A">Trip Studio</text>
+  <text x="58" y="346" class="mono" font-size="10.5" fill="#1E40AF">/plan  (TripPlanningForm)</text>
+  <text x="58" y="364" class="font" font-size="10.5" fill="#1E3A8A">Destination, Dates, Budget</text>
+  <text x="58" y="382" class="font" font-size="10.5" fill="#1E3A8A">Style, Stay, Food, Travelers</text>
+
+  <!-- Node 1.3: Results & Saved Trips -->
+  <rect x="44" y="424" width="204" height="130" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <!-- Calendar icon -->
+  <rect x="56" y="440" width="16" height="16" rx="3" fill="none" stroke="#1E3A8A" stroke-width="1.8"/>
+  <line x1="56" y1="446" x2="72" y2="446" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="80" y="451" class="font" font-size="13" font-weight="700" fill="#1E3A8A">Interactive Workspace</text>
+  <text x="58" y="476" class="mono" font-size="10.5" fill="#1E40AF">/trips  •  /trips/[id]</text>
+  <text x="58" y="494" class="mono" font-size="10.5" fill="#1E40AF">/plan/results</text>
+  <text x="58" y="513" class="font" font-size="10.5" fill="#1E3A8A">Drag &amp; Drop  •  BudgetCard</text>
+  <text x="58" y="531" class="font" font-size="10.5" fill="#1E3A8A">WeatherOutlook  •  NearbyPlaces</text>
+  <text x="58" y="547" class="font" font-size="10.5" fill="#1E3A8A">DayChecklistSidebar (local)</text>
+
+  <!-- Browser Fallback Box -->
+  <rect x="44" y="568" width="204" height="40" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.3"/>
+  <text x="146" y="585" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#7C2D12">Browser localStorage</text>
+  <text x="146" y="599" text-anchor="middle" class="mono" font-size="9.5" fill="#9A3412">roamly_trip (client fallback)</text>
+
+  <!-- ================================================================= -->
+  <!-- LAYER 2: BACKEND (Green) -->
+  <!-- ================================================================= -->
+  <rect x="308" y="106" width="270" height="378" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <rect x="308" y="106" width="270" height="38" rx="12" fill="#16A34A"/>
+  <rect x="308" y="128" width="270" height="16" fill="#16A34A"/>
+  <text x="328" y="131" class="font" font-size="12.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">BACKEND LAYER  (NEXT.JS API)</text>
+
+  <!-- Node 2.1: Auth & Route Guard -->
+  <rect x="324" y="164" width="238" height="72" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <!-- Shield icon -->
+  <path d="M342 178 l9 3 v7 c0 6 -9 10 -9 10 s-9 -4 -9 -10 v-7 z" fill="none" stroke="#14532D" stroke-width="1.8"/>
+  <text x="360" y="191" class="font" font-size="13" font-weight="700" fill="#14532D">Auth &amp; Route Guard</text>
+  <text x="338" y="210" class="mono" font-size="10.2" fill="#166534">proxy.ts  •  auth.ts (JWT)</text>
+  <text x="338" y="226" class="mono" font-size="10.2" fill="#166534">/api/auth/[...nextauth]  /register</text>
+
+  <!-- Node 2.2: Generate Route -->
+  <rect x="324" y="248" width="238" height="68" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <!-- Bolt icon -->
+  <polygon points="344,262 337,274 343,274 341,284 349,271 343,271" fill="#14532D"/>
+  <text x="358" y="275" class="font" font-size="13" font-weight="700" fill="#14532D">Generation Orchestrator</text>
+  <text x="338" y="294" class="mono" font-size="10.2" fill="#166534">POST /api/trips/generate</text>
+  <text x="338" y="308" class="font" font-size="10" fill="#14532D">Weather → AI → POIs → DB Save</text>
+
+  <!-- Node 2.3: CRUD & PDF -->
+  <rect x="324" y="328" width="238" height="72" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <!-- Doc icon -->
+  <rect x="335" y="342" width="14" height="18" rx="2" fill="none" stroke="#14532D" stroke-width="1.8"/>
+  <line x1="338" y1="348" x2="346" y2="348" stroke="#14532D" stroke-width="1.4"/>
+  <line x1="338" y1="353" x2="346" y2="353" stroke="#14532D" stroke-width="1.4"/>
+  <text x="358" y="355" class="font" font-size="13" font-weight="700" fill="#14532D">Trips CRUD &amp; PDF Export</text>
+  <text x="338" y="374" class="mono" font-size="10.2" fill="#166534">PATCH / DELETE /api/trips/[id]</text>
+  <text x="338" y="390" class="mono" font-size="10.2" fill="#166534">POST /api/trips/pdf (@react-pdf)</text>
+
+  <!-- Node 2.4: Regenerate (Partial / Mismatch) -->
+  <rect x="324" y="412" width="238" height="58" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.7" stroke-dasharray="6 4"/>
+  <text x="338" y="433" class="font" font-size="12" font-weight="700" fill="#14532D">Partial AI Regenerate</text>
+  <text x="338" y="450" class="mono" font-size="10" fill="#166534">POST /api/trips/regenerate</text>
+  <text x="338" y="463" class="font" font-size="9.5" fill="#7C2D12">Client/API payload contract mismatch</text>
+
+  <!-- ================================================================= -->
+  <!-- LAYER 4: DATA (Orange) — positioned directly under Backend -->
+  <!-- ================================================================= -->
+  <rect x="308" y="518" width="270" height="104" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <rect x="308" y="518" width="270" height="30" rx="12" fill="#EA580C"/>
+  <rect x="308" y="534" width="270" height="14" fill="#EA580C"/>
+  <text x="328" y="538" class="font" font-size="11.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">DATA LAYER  (POSTGRESQL)</text>
+
+  <!-- DB Cylinder Icon + Box -->
+  <rect x="324" y="556" width="238" height="56" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+  <ellipse cx="348" cy="573" rx="11" ry="4" fill="none" stroke="#7C2D12" stroke-width="1.7"/>
+  <path d="M337 573 v16 c0 2.2 4.9 4 11 4 s11 -1.8 11 -4 v-16" fill="none" stroke="#7C2D12" stroke-width="1.7"/>
+  <text x="370" y="575" class="font" font-size="12.5" font-weight="700" fill="#7C2D12">Prisma ORM (schema.prisma)</text>
+  <text x="370" y="591" class="mono" font-size="9.8" fill="#9A3412">Trip  •  User  •  Account</text>
+  <text x="370" y="604" class="mono" font-size="9.8" fill="#9A3412">Session  •  VerificationToken</text>
+
+  <!-- ================================================================= -->
+  <!-- LAYER 3: AI & LOGIC (Purple) -->
+  <!-- ================================================================= -->
+  <rect x="622" y="106" width="268" height="516" rx="14" fill="#FAF5FF" stroke="#9333EA" stroke-width="2"/>
+  <rect x="622" y="106" width="268" height="38" rx="12" fill="#9333EA"/>
+  <rect x="622" y="128" width="268" height="16" fill="#9333EA"/>
+  <text x="642" y="131" class="font" font-size="12.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">AI / LOGIC LAYER  (LIB/)</text>
+
+  <!-- Node 3.1: AI Provider Factory -->
+  <rect x="638" y="164" width="236" height="122" rx="10" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.5"/>
+  <!-- Sparkles icon -->
+  <path d="M658 179 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#581C87"/>
+  <text x="674" y="191" class="font" font-size="13" font-weight="700" fill="#581C87">AI Provider Factory</text>
+  <text x="652" y="212" class="mono" font-size="10.2" fill="#6B21A8">lib/ai/factory.ts  •  prompts.ts</text>
+  <text x="652" y="232" class="font" font-size="10.5" font-weight="600" fill="#581C87">• GroqProvider (default + recovery)</text>
+  <text x="652" y="250" class="font" font-size="10.5" fill="#6B21A8">• GrokProvider (xAI, no weather)</text>
+  <text x="652" y="268" class="font" font-size="10.5" fill="#6B21A8">• MockProvider (dev / fallback)</text>
+
+  <!-- Node 3.2: Weather & Checklist Logic -->
+  <rect x="638" y="302" width="236" height="96" rx="10" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.5"/>
+  <!-- Cloud icon -->
+  <path d="M651 329 h16 a4 4 0 0 0 0 -8 a6 6 0 0 0 -11 -2 a4 4 0 0 0 -5 10 z" fill="none" stroke="#581C87" stroke-width="1.7"/>
+  <text x="676" y="328" class="font" font-size="13" font-weight="700" fill="#581C87">Weather &amp; Carry Logic</text>
+  <text x="652" y="349" class="mono" font-size="10.2" fill="#6B21A8">open-meteo-service.ts</text>
+  <text x="652" y="366" class="mono" font-size="10.2" fill="#6B21A8">wmo-codes.ts  •  weather-utils.ts</text>
+  <text x="652" y="383" class="mono" font-size="10.2" fill="#6B21A8">carry-checklist-utils.ts</text>
+
+  <!-- Node 3.3: Places Ranking -->
+  <rect x="638" y="414" width="236" height="86" rx="10" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.5"/>
+  <!-- Pin icon -->
+  <path d="M657 430 a6 6 0 0 1 6 6 c0 4 -6 10 -6 10 s-6 -6 -6 -10 a6 6 0 0 1 6 -6 z" fill="none" stroke="#581C87" stroke-width="1.7"/>
+  <circle cx="657" cy="436" r="2" fill="#581C87"/>
+  <text x="673" y="441" class="font" font-size="13" font-weight="700" fill="#581C87">POI Ranking &amp; Dedup</text>
+  <text x="652" y="462" class="mono" font-size="10.2" fill="#6B21A8">lib/places/geoapify-service.ts</text>
+  <text x="652" y="479" class="mono" font-size="10.2" fill="#6B21A8">places-utils.ts (Haversine + weather)</text>
+
+  <!-- Node 3.4: Schemas & Utilities -->
+  <rect x="638" y="516" width="236" height="90" rx="10" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="652" y="540" class="font" font-size="13" font-weight="700" fill="#581C87">Validation &amp; Scheduling</text>
+  <text x="652" y="560" class="mono" font-size="10.2" fill="#6B21A8">lib/trip-schema.ts (Zod v4)</text>
+  <text x="652" y="577" class="mono" font-size="10.2" fill="#6B21A8">lib/itinerary-utils.ts (cost/time)</text>
+  <text x="652" y="594" class="mono" font-size="10.2" fill="#6B21A8">lib/security.ts  •  formatters.ts</text>
+
+  <!-- ================================================================= -->
+  <!-- LAYER 5: EXTERNAL SERVICES (Grey) -->
+  <!-- ================================================================= -->
+  <rect x="934" y="106" width="238" height="516" rx="14" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+  <rect x="934" y="106" width="238" height="38" rx="12" fill="#64748B"/>
+  <rect x="934" y="128" width="238" height="16" fill="#64748B"/>
+  <text x="954" y="131" class="font" font-size="12.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">EXTERNAL SERVICES</text>
+
+  <!-- Node 5.1: Groq / xAI -->
+  <rect x="950" y="172" width="206" height="96" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="966" y="198" class="font" font-size="13" font-weight="700" fill="#0F172A">LLM Inference APIs</text>
+  <text x="966" y="220" class="font" font-size="11" font-weight="600" fill="#334155">Groq API (default)</text>
+  <text x="966" y="236" class="mono" font-size="9.5" fill="#475569">api.groq.com/openai/v1</text>
+  <text x="966" y="255" class="font" font-size="11" fill="#334155">xAI Grok API (optional)</text>
+
+  <!-- Node 5.2: Open-Meteo -->
+  <rect x="950" y="294" width="206" height="104" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="966" y="320" class="font" font-size="13" font-weight="700" fill="#0F172A">Open-Meteo APIs</text>
+  <text x="966" y="341" class="font" font-size="10.8" fill="#334155">• Geocoding Search API</text>
+  <text x="966" y="360" class="font" font-size="10.8" fill="#334155">• Forecast API (0–16 days)</text>
+  <text x="966" y="379" class="font" font-size="10.8" fill="#334155">• Archive API (&gt;16 days)</text>
+
+  <!-- Node 5.3: Geoapify -->
+  <rect x="950" y="418" width="206" height="78" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="966" y="444" class="font" font-size="13" font-weight="700" fill="#0F172A">Geoapify Places API</text>
+  <text x="966" y="464" class="font" font-size="10.5" fill="#334155">Optional (GEOAPIFY_API_KEY)</text>
+  <text x="966" y="481" class="font" font-size="10.5" fill="#475569">5 km radius POI search</text>
+
+  <!-- Node 5.4: Google OAuth & Unsplash -->
+  <rect x="950" y="516" width="206" height="90" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="966" y="541" class="font" font-size="13" font-weight="700" fill="#0F172A">Identity &amp; Media</text>
+  <text x="966" y="562" class="font" font-size="10.8" fill="#334155">• Google OAuth 2.0 (optional)</text>
+  <text x="966" y="581" class="font" font-size="10.8" fill="#334155">• images.unsplash.com</text>
+  <text x="966" y="596" class="font" font-size="9.5" fill="#64748B">(Home showcase photos)</text>
+
+  <!-- ================================================================= -->
+  <!-- ARROWS (Clean orthogonal connectors, zero text overlap) -->
+  <!-- ================================================================= -->
+
+  <!-- Interface -> Backend: Auth -->
+  <line x1="248" y1="202" x2="322" y2="202" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="255" y="182" width="60" height="15" rx="4" fill="#FFFFFF"/>
+  <text x="285" y="193" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#1E3A8A">Auth / JWT</text>
+
+  <!-- Interface -> Backend: Generate -->
+  <path d="M 248 340 L 284 340 L 284 282 L 322 282" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="252" y="303" width="52" height="15" rx="4" fill="#FFFFFF"/>
+  <text x="278" y="314" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#1E3A8A">POST JSON</text>
+
+  <!-- Interface -> Backend: CRUD / PDF -->
+  <path d="M 248 456 L 284 456 L 284 364 L 322 364" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="250" y="399" width="58" height="15" rx="4" fill="#FFFFFF"/>
+  <text x="279" y="410" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#1E3A8A">Save / PDF</text>
+
+  <!-- Interface -> LocalStorage -->
+  <line x1="146" y1="554" x2="146" y2="566" stroke="#EA580C" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+
+  <!-- Backend -> Data (Prisma) -->
+  <line x1="443" y1="484" x2="443" y2="516" stroke="#EA580C" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <rect x="392" y="491" width="102" height="16" rx="4" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="443" y="502.5" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#7C2D12">Prisma Queries</text>
+
+  <!-- Backend -> AI Factory -->
+  <path d="M 562 272 L 600 272 L 600 225 L 636 225" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="572" y="239" width="54" height="15" rx="4" fill="#FFFFFF"/>
+  <text x="599" y="250" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#14532D">Generate</text>
+
+  <!-- Backend -> Weather Logic -->
+  <path d="M 562 290 L 600 290 L 600 350 L 636 350" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="572" y="313" width="52" height="15" rx="4" fill="#FFFFFF"/>
+  <text x="598" y="324" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#14532D">Weather</text>
+
+  <!-- Backend -> Places Logic -->
+  <path d="M 562 302 L 592 302 L 592 457 L 636 457" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="596" y="438" width="32" height="15" rx="4" fill="#FFFFFF"/>
+  <text x="612" y="449" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#14532D">POIs</text>
+
+  <!-- Backend -> Zod Schema -->
+  <path d="M 562 380 L 580 380 L 580 560 L 636 560" fill="none" stroke="#16A34A" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-green)"/>
+  <rect x="586" y="542" width="42" height="14" rx="4" fill="#FFFFFF"/>
+  <text x="607" y="552" text-anchor="middle" class="font" font-size="9" font-weight="700" fill="#14532D">Zod</text>
+
+  <!-- AI Factory -> LLM APIs -->
+  <line x1="874" y1="220" x2="948" y2="220" stroke="#9333EA" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <rect x="893" y="200" width="40" height="15" rx="4" fill="#FFFFFF"/>
+  <text x="913" y="211" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#581C87">HTTPS</text>
+
+  <!-- Weather Logic -> Open-Meteo -->
+  <line x1="874" y1="348" x2="948" y2="348" stroke="#9333EA" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <rect x="896" y="328" width="34" height="15" rx="4" fill="#FFFFFF"/>
+  <text x="913" y="339" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#581C87">REST</text>
+
+  <!-- Places Logic -> Geoapify -->
+  <line x1="874" y1="457" x2="948" y2="457" stroke="#9333EA" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <rect x="896" y="437" width="34" height="15" rx="4" fill="#FFFFFF"/>
+  <text x="913" y="448" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#581C87">REST</text>
+
+  <!-- Auth -> Google OAuth (clean outer-right lane, zero label crossings) -->
+  <path d="M 562 184 L 598 184 L 598 95 L 1185 95 L 1185 560 L 1158 560" fill="none" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow-slate)"/>
+  <rect x="758" y="88" width="108" height="14" rx="4" fill="#FFFFFF"/>
+  <text x="812" y="98" text-anchor="middle" class="font" font-size="9.2" font-weight="700" fill="#475569">OAuth 2.0 (optional)</text>
+
+  <!-- ================================================================= -->
+  <!-- LEGEND BAR -->
+  <!-- ================================================================= -->
+  <rect x="28" y="642" width="1144" height="54" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="52" y="674" class="font" font-size="11.5" font-weight="800" fill="#334155">LEGEND:</text>
+
+  <rect x="122" y="659" width="18" height="18" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="148" y="673" class="font" font-size="12" font-weight="600" fill="#1E3A8A">Interface</text>
+
+  <rect x="234" y="659" width="18" height="18" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+  <text x="260" y="673" class="font" font-size="12" font-weight="600" fill="#14532D">Backend</text>
+
+  <rect x="344" y="659" width="18" height="18" rx="4" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.6"/>
+  <text x="370" y="673" class="font" font-size="12" font-weight="600" fill="#581C87">AI / Logic</text>
+
+  <rect x="464" y="659" width="18" height="18" rx="4" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="490" y="673" class="font" font-size="12" font-weight="600" fill="#7C2D12">Data</text>
+
+  <rect x="556" y="659" width="18" height="18" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="582" y="673" class="font" font-size="12" font-weight="600" fill="#0F172A">External Services</text>
+
+  <rect x="720" y="659" width="24" height="18" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <text x="752" y="673" class="font" font-size="12" font-weight="600" fill="#334155">Partial / Mismatched or Optional</text>
+</svg>
